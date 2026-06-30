@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You — A Book of Truth</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="book-stage">
+<div class="book-shadow"></div>
+<div class="book" id="book">
+<div class="spine"></div>
+
+  <!-- COVER -->
+  <section class="page cover" data-page="0">
+    <div class="page-inner">
+      <div class="cover-frame">
+        <h1>For You</h1>
+        <div class="cover-rule"></div>
+        <p class="subtitle">A book about us, written so you'd always have the truth.</p>
+      </div>
+      <button class="start-btn" id="startBtn">Open the book</button>
+    </div>
+  </section>
+
+  <!-- PAGE 1: How he and her mom met -->
+  <section class="page" data-page="1">
+    <div class="page-inner">
+      <h2>Chapter One</h2>
+      <h3>How It Began</h3>
+      <p class="placeholder" data-edit="page1-text">
+        [Write here how you and her mom met — where, when, what drew you together,
+        what you remember most about that time.]
+      </p>
+    </div>
+    <span class="page-number">1</span>
+  </section>
+
+  <!-- PAGE 2: Her first 4 years -->
+  <section class="page" data-page="2">
+    <div class="page-inner">
+      <h2>Chapter Two</h2>
+      <h3>Her First Four Years</h3>
+      <p class="placeholder" data-edit="page2-text">
+        [Write here what you remember of her first four years — moments you were
+        there, things you did together, what kind of father you tried to be.]
+      </p>
+      <div class="photo-grid" data-gallery="early-years">
+        <div class="photo-slot">+ add photo</div>
+        <div class="photo-slot">+ add photo</div>
+        <div class="photo-slot">+ add photo</div>
+      </div>
+    </div>
+    <span class="page-number">2</span>
+  </section>
+
+  <!-- PAGE 3: Letters -->
+  <section class="page" data-page="3">
+    <div class="page-inner">
+      <h2>Chapter Three</h2>
+      <h3>Letters</h3>
+      <p class="chapter-note">Every letter that was written, kept, and never sent — or sent and never answered.</p>
+      <div class="letter-stack" id="letterStack">
+        <!-- letters get added here -->
+      </div>
+    </div>
+    <span class="page-number">3</span>
+  </section>
+
+  <!-- PAGE 4: Photos & Video Proof -->
+  <section class="page" data-page="4">
+    <div class="page-inner">
+      <h2>Chapter Four</h2>
+      <h3>Pictures & Video</h3>
+      <div class="media-grid" id="videoGrid">
+        <!-- videos get added here -->
+      </div>
+    </div>
+    <span class="page-number">4</span>
+  </section>
+
+  <!-- PAGE 5: Voice Recordings -->
+  <section class="page" data-page="5">
+    <div class="page-inner">
+      <h2>Chapter Five</h2>
+      <h3>Voices</h3>
+      <p class="chapter-note">So you can hear it, not just read it.</p>
+      <div class="audio-list" id="audioList">
+        <!-- audio gets added here -->
+      </div>
+    </div>
+    <span class="page-number">5</span>
+  </section>
+
+  <!-- LAST PAGE -->
+  <section class="page" data-page="6">
+    <div class="page-inner">
+      <h2>The Truth</h2>
+      <p class="placeholder" data-edit="closing-text">
+        [Your closing words to her — what you want her to know now, what
+        15 years apart never changed.]
+      </p>
+    </div>
+    <span class="page-number">6</span>
+  </section>
+
+</div>
+</div>
+
+<div class="nav">
+  <button id="prevBtn">&larr; Prev</button>
+  <span id="pageIndicator"></span>
+  <button id="nextBtn">Next &rarr;</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

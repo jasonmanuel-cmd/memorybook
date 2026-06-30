@@ -1,0 +1,390 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+:root{
+  --paper:#f7f0e2;
+  --paper2:#f1e7d4;
+  --paper-edge:#e2d4b8;
+  --ink:#3a2f23;
+  --accent:#8b5e3c;
+  --gold:#c8a14d;
+  --leather:#3b2417;
+  --leather-dark:#221409;
+  --shadow:rgba(0,0,0,.45);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html,body{height:100%}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 30%, #2b2420 0%, #100c09 70%);
+  font-family:'Lora',serif;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:60px 16px 120px;
+  overflow-x:hidden;
+}
+
+/* faint room/table texture */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    radial-gradient(ellipse at 50% 100%, rgba(255,200,120,.06), transparent 60%);
+  pointer-events:none;
+}
+
+.book-stage{
+  position:relative;
+  perspective:2400px;
+}
+
+.book-shadow{
+  position:absolute;
+  left:50%;
+  bottom:-46px;
+  transform:translateX(-50%);
+  width:80%;
+  height:40px;
+  background:radial-gradient(ellipse at center, rgba(0,0,0,.55) 0%, transparent 72%);
+  filter:blur(2px);
+  z-index:0;
+}
+
+.book{
+  position:relative;
+  width:min(720px, 92vw);
+  min-height:580px;
+  transform-style:preserve-3d;
+  transform:rotateX(2deg);
+}
+
+/* spine shadow down the left edge, like a bound book */
+.spine{
+  position:absolute;
+  left:0;
+  top:6px;
+  bottom:6px;
+  width:26px;
+  background:linear-gradient(90deg, rgba(0,0,0,.45), rgba(0,0,0,0) 90%);
+  border-radius:4px 0 0 4px;
+  z-index:5;
+  pointer-events:none;
+}
+
+.page{
+  display:none;
+  background:
+    repeating-linear-gradient(180deg, rgba(0,0,0,.012) 0px, rgba(0,0,0,0) 2px, rgba(0,0,0,0) 4px),
+    radial-gradient(ellipse at top left, #fffaf0 0%, var(--paper) 45%, var(--paper2) 100%);
+  border-radius:2px 10px 10px 2px;
+  box-shadow:
+    0 30px 70px var(--shadow),
+    0 2px 0 var(--paper-edge),
+    inset -2px 0 6px rgba(0,0,0,.08),
+    inset 0 0 60px rgba(120,90,50,.08);
+  min-height:580px;
+  position:relative;
+  transform-origin:left center;
+  border-left:1px solid rgba(0,0,0,.15);
+}
+
+.page.active{
+  display:block;
+  animation:turn .55s cubic-bezier(.34,1.1,.5,1);
+}
+
+@keyframes turn{
+  0%{opacity:0; transform:rotateY(-14deg) translateX(-10px); filter:brightness(.85)}
+  100%{opacity:1; transform:rotateY(0) translateX(0); filter:brightness(1)}
+}
+
+.page-inner{
+  padding:60px 64px 76px 76px;
+  position:relative;
+  z-index:1;
+}
+
+/* ---------- COVER: leather book cover ---------- */
+.cover{
+  background:
+    radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.07), transparent 55%),
+    linear-gradient(155deg, #4a2d1a 0%, var(--leather) 45%, var(--leather-dark) 100%);
+  border-radius:2px 10px 10px 2px;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,.6),
+    inset 0 0 0 8px rgba(0,0,0,.18),
+    inset 0 0 0 9px rgba(200,161,77,.35),
+    inset 0 0 80px rgba(0,0,0,.5);
+}
+
+.cover .page-inner{
+  height:580px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#f0e4cf;
+  padding:40px;
+}
+
+.cover-frame{
+  border:1px solid rgba(200,161,77,.5);
+  padding:46px 38px;
+  position:relative;
+}
+
+.cover-frame::before, .cover-frame::after{
+  content:'';
+  position:absolute;
+  width:14px;
+  height:14px;
+  border:1px solid var(--gold);
+}
+.cover-frame::before{top:-8px;left:-8px;border-right:none;border-bottom:none}
+.cover-frame::after{bottom:-8px;right:-8px;border-left:none;border-top:none}
+
+.cover h1{
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  font-size:3.2rem;
+  letter-spacing:2px;
+  margin-bottom:18px;
+  color:#f3e6c8;
+  text-shadow:0 2px 8px rgba(0,0,0,.5);
+}
+
+.cover-rule{
+  width:80px;
+  height:1px;
+  background:var(--gold);
+  margin:0 auto 22px;
+}
+
+.subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:1.25rem;
+  opacity:.9;
+  margin-bottom:0;
+  max-width:380px;
+  line-height:1.6;
+}
+
+.start-btn{
+  margin-top:42px;
+}
+
+.start-btn, .nav button{
+  font-family:'Cormorant Garamond',serif;
+  letter-spacing:1px;
+  background:linear-gradient(160deg,var(--gold),#a07a32);
+  color:#2a1c0c;
+  border:none;
+  padding:13px 30px;
+  border-radius:30px;
+  cursor:pointer;
+  font-size:1.05rem;
+  font-weight:600;
+  box-shadow:0 6px 18px rgba(0,0,0,.35);
+  transition:transform .15s, box-shadow .15s;
+}
+
+.start-btn:hover, .nav button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 24px rgba(0,0,0,.45);
+}
+
+.nav button{
+  background:linear-gradient(160deg,#caa14e,#8c6a30);
+  color:#241708;
+  padding:10px 22px;
+  font-size:.95rem;
+}
+
+/* ---------- inner pages ---------- */
+h2{
+  font-family:'Playfair Display',serif;
+  font-size:.85rem;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:8px;
+}
+
+h3{
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  font-size:2.1rem;
+  margin-bottom:8px;
+  color:#2a2014;
+}
+
+h3::after{
+  content:'';
+  display:block;
+  width:54px;
+  height:2px;
+  background:var(--gold);
+  margin-top:14px;
+  margin-bottom:24px;
+}
+
+.placeholder, .chapter-note{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;
+  line-height:1.85;
+  white-space:pre-wrap;
+}
+
+.placeholder{
+  color:#6b5d4a;
+  font-style:italic;
+}
+
+.chapter-note{
+  color:#6b5d4a;
+  margin-bottom:24px;
+}
+
+.photo-grid, .media-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:14px;
+  margin-top:28px;
+}
+
+.photo-slot{
+  aspect-ratio:1;
+  border:2px dashed var(--paper-edge);
+  border-radius:6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#a8967a;
+  font-size:.85rem;
+  text-align:center;
+  background:rgba(255,255,255,.3);
+}
+
+img.photo{
+  width:100%;
+  border-radius:4px;
+  display:block;
+  box-shadow:0 8px 18px rgba(0,0,0,.25), 0 0 0 6px #fff, 0 0 0 7px var(--paper-edge);
+  transform:rotate(-1deg);
+}
+
+video{
+  width:100%;
+  border-radius:6px;
+  display:block;
+  box-shadow:0 10px 24px rgba(0,0,0,.3);
+}
+
+.letter-stack{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.letter{
+  background:#fffdf6;
+  border:1px solid var(--paper-edge);
+  border-left:4px solid var(--gold);
+  padding:24px 26px;
+  border-radius:2px 8px 8px 2px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:1.2rem;
+  line-height:1.8;
+  white-space:pre-wrap;
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+  transform:rotate(-.3deg);
+}
+
+.letter:nth-child(even){transform:rotate(.3deg)}
+
+.letter .letter-date{
+  display:block;
+  font-style:normal;
+  font-family:'Lora',serif;
+  font-size:.78rem;
+  color:var(--accent);
+  margin-bottom:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+}
+
+.audio-list{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.audio-item{
+  background:#fffdf6;
+  border:1px solid var(--paper-edge);
+  border-radius:6px;
+  padding:16px 20px;
+  box-shadow:0 6px 16px rgba(0,0,0,.1);
+}
+
+.audio-item .audio-label{
+  display:block;
+  font-family:'Cormorant Garamond',serif;
+  font-size:.95rem;
+  color:var(--accent);
+  margin-bottom:8px;
+}
+
+.audio-item audio{
+  width:100%;
+}
+
+.page-number{
+  position:absolute;
+  bottom:24px;
+  right:34px;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:.95rem;
+  color:#a8967a;
+}
+
+.nav{
+  position:fixed;
+  bottom:24px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:20px;
+  background:rgba(0,0,0,.45);
+  padding:10px 18px;
+  border-radius:40px;
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(200,161,77,.25);
+}
+
+#pageIndicator{
+  color:#f0e4cf;
+  font-family:'Cormorant Garamond',serif;
+  font-size:.95rem;
+  min-width:60px;
+  text-align:center;
+}
+
+@media (max-width:600px){
+  .page-inner{padding:40px 28px 60px 36px}
+  .cover h1{font-size:2.2rem}
+  .cover-frame{padding:30px 20px}
+  h3{font-size:1.5rem}
+  .spine{width:14px}
+}
